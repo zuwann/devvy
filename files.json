@@ -1,5 +1,5 @@
 {
- "version": "0.10.155",
+ "version": "0.10.156",
  "deferred": [
   "devvy.bat"
  ],
@@ -21,7 +21,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "3a706ab2277fd02c6e8caf8bc1ae0d13f973259910159b1fdad972fbe58786ad",
+   "sha256": "d45bf516ffd9893a9186c55b78d13f5b9d9828d5fbdf907204fbb1cd3c5c0282",
    "size": 14100
   },
   {
@@ -101,8 +101,8 @@
   },
   {
    "path": "scripts/10-install-from-catalog.ps1",
-   "sha256": "ee29e39080d58658da8ae4e84f3169cb5fa016e54ff879fe9e52ebd407a3eb3c",
-   "size": 27228
+   "sha256": "417154f59d2036cee7c160581486d24fac08b1b3f2177f260fc9df2f2ff35cd5",
+   "size": 27419
   },
   {
    "path": "scripts/21-remove-bluetooth.ps1",
@@ -171,8 +171,8 @@
   },
   {
    "path": "scripts/common.ps1",
-   "sha256": "3886f9ae7ea222a9c926e9092d44f5ec1299c60977b8588f84def67cff76746f",
-   "size": 91478
+   "sha256": "2f681f62178d82428cd18e5b326402b6cdcb958ff48bc5c75665d6ea256442ae",
+   "size": 91511
   },
   {
    "path": "scripts/devvy-cli.ps1",
@@ -181,33 +181,33 @@
   },
   {
    "path": "scripts/kb-version.txt",
-   "sha256": "79699979da06115c295b9d3aa5ca5d130447a92ede2b6fa583e6097cef651e1e",
-   "size": 11
+   "sha256": "e1133ba52e75c6c1ed9d85604a84f2a3d0c23c325f979cfebf5f1b0ffd3e9f8e",
+   "size": 10
   },
   {
    "path": "scripts/knowledge.csv",
-   "sha256": "c74c863220d21e679bd748bf6483ed89bae75542c1c80051bf8f7ec35013fb23",
-   "size": 52230
+   "sha256": "19dcdbafe6e88c59ca030767fe433cb94f13e5023436f2b1f3f4a1c5412c7837",
+   "size": 52288
   },
   {
    "path": "scripts/locales/de.json",
-   "sha256": "60ab51c2badae19d019cd19b055dd1fe97bfbebafe2e051d263e376ddf9aa3af",
-   "size": 157533
+   "sha256": "48d9ac193007f551f3c2cbabdb4e6da19238dc11fe71220953ffffa9f9ac5c9a",
+   "size": 157655
   },
   {
    "path": "scripts/locales/es.json",
-   "sha256": "c66b04b47f5eacb03ac169e081915793d3ada7512de8954251270a642e4067ec",
-   "size": 156280
+   "sha256": "eac24cfae4a9c3a9d9065e138537dfe2fd18e776ea6154bee0e18437ca2449cc",
+   "size": 156404
   },
   {
    "path": "scripts/locales/fr.json",
-   "sha256": "f902112f9337aa7d14e5580f23bdd92e913192b0da4add877474fa9cebef80cf",
-   "size": 159836
+   "sha256": "bce8d092bfa1cc80880b69f635e93389613f8988ebcddb2e2339aef38e0a81c3",
+   "size": 159957
   },
   {
    "path": "scripts/locales/it.json",
-   "sha256": "3eb025b305985126a9e772c6120b5295ffc52775cb4f1cd29c894f11cc45b3ae",
-   "size": 151090
+   "sha256": "952b7c695c9286ab111c088a08f007c8412cbe4df4f7834beb5939d014e496c5",
+   "size": 151201
   },
   {
    "path": "scripts/locales/knowledge.de.csv",
@@ -246,7 +246,7 @@
   },
   {
    "path": "scripts/web/app.html",
-   "sha256": "bd4ca15fbd9f189d7c3e55c3bb0b2d7e310da68259a8325845ff9c91de43044f",
+   "sha256": "b646f2d5f7d9e051b681ef650cc7a0b9d16949d83fe5af4568e5c9cccd6728ce",
    "size": 157105
   }
  ]

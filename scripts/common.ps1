@@ -1195,7 +1195,7 @@ function Save-PinnedDriver([string]$Device, [string]$ShortId, [string]$InstanceI
 # Pins whose device now uses a different driver version than the one the program installed
 function Get-PinMismatch {
     $out = @()
-    foreach ($pn in @(Get-Pins)) {
+    foreach ($pn in @(Get-Pins | Where-Object { $_.InstanceId })) {
         try {
             $pp = @{}
             Get-PnpDeviceProperty -InstanceId $pn.InstanceId -KeyName @('DEVPKEY_Device_DriverVersion', 'DEVPKEY_Device_DriverInfPath', 'DEVPKEY_Device_DriverDate') -ErrorAction Stop | ForEach-Object { $pp[$_.KeyName] = $_.Data }

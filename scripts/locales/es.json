@@ -1360,5 +1360,6 @@
   "Show only the drivers Devvy does not know (what are they?)": "Mostrar solo los controladores que Devvy no conoce (¿qué son?)",
   "Knowledge base newer than the inventory": "Base de conocimiento más nueva que el inventario",
   "The inventory was made with an older knowledge base: create it again to apply the new advice.": "El inventario se hizo con una base de conocimiento más antigua: créalo de nuevo para aplicar los consejos nuevos.",
-  "Create the inventory now": "Crear el inventario ahora"
+  "Create the inventory now": "Crear el inventario ahora",
+  "{0}: graphics driver, kept on purpose as a fallback": "{0}: controlador de graficos, se deja a proposito como respaldo"
 }

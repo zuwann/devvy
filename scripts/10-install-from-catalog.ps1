@@ -312,7 +312,8 @@ foreach ($s in $sel) {
             if ($k -eq 'F') {
                 # 1) the old package goes FIRST: with only the new one left in the driver store Windows binds it by itself,
                 #    now and at every restart (forcing alone is undone when Windows ranks the old package higher)
-                if ($oldInf -notmatch '^oem\d+\.inf$') { $notRemoved += (T '{0}: it is a Windows built-in driver, it cannot be removed' $oldInf) }
+                if ($s.Class -eq 'Display') { $notRemoved += (T '{0}: graphics driver, kept on purpose as a fallback' $oldInf) }
+                elseif ($oldInf -notmatch '^oem\d+\.inf$') { $notRemoved += (T '{0}: it is a Windows built-in driver, it cannot be removed' $oldInf) }
                 else {
                     if (-not $usage) { $usage = Get-DriverUsage }
                     $ours = @($after | Where-Object { $_.Inf -eq $oldInf }).Count
@@ -334,7 +335,7 @@ foreach ($s in $sel) {
             # 3) not yet (or the old one could not be removed): force the new package onto the device
             Write-Ok ('  ' + (T 'Applying the new driver (it can take a few seconds)...'))
             $f = Invoke-ForceDriver $b.Id $ext $s.Class $s.ShortId $s.ShortId
-            if (-not $f.Ok -and $f.Message -match '\b259\b' -and -not ($riskClasses -contains "$($s.Class)")) {
+            if (-not $f.Ok -and $f.Message -match '\b259\b' -and -not (@('Display','System','Firmware','SCSIAdapter','HDC','Processor','USB') -contains "$($s.Class)")) {
                 # Error 259: Windows does not apply the package to this device node directly (seen with USB composite devices and
                 # built-in drivers). The package is already in the driver store: remove ONLY this device entry and let Windows
                 # detect it again, so it picks the best driver by itself (the newer package wins over the old built-in one).

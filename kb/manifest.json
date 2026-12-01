@@ -1,10 +1,10 @@
 {
- "version": 2026112701,
- "date": "2026-11-27",
+ "version": 2026120101,
+ "date": "2026-12-01",
  "files": [
   {
    "name": "knowledge.csv",
-   "sha256": "c74c863220d21e679bd748bf6483ed89bae75542c1c80051bf8f7ec35013fb23"
+   "sha256": "19dcdbafe6e88c59ca030767fe433cb94f13e5023436f2b1f3f4a1c5412c7837"
   },
   {
    "name": "knowledge.it.csv",
