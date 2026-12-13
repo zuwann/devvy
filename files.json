@@ -1,5 +1,5 @@
 {
- "version": "0.10.157",
+ "version": "0.10.158",
  "deferred": [
   "devvy.bat"
  ],
@@ -21,7 +21,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "378b6eaf6c6ced14bc7da049e4048232eb2fe3c0f63e6bd9ae416c558190cede",
+   "sha256": "4203b9d18154e67b16c9c14e9b0197511d8514d88562b2ef549dc979e6627d29",
    "size": 14100
   },
   {
@@ -166,8 +166,8 @@
   },
   {
    "path": "scripts/board-links.csv",
-   "sha256": "c1db5ae23b9c60129985f02e9c8ab38dc324afb3ddce9af9d725aff87a1d8583",
-   "size": 999
+   "sha256": "a0a9026f815326f17ef32dac33bf67fc5e2c538f8cc2699b409486f05c093a25",
+   "size": 1722
   },
   {
    "path": "scripts/common.ps1",
@@ -181,7 +181,7 @@
   },
   {
    "path": "scripts/kb-version.txt",
-   "sha256": "898df46db78b5eda9d0ac31737a008a61a269218e8f1bb6bc7062d7c4aade7ab",
+   "sha256": "30a570d5180c95bd8b807db35892ddc1ae10eeb3cf3f72d4f102208d4e5a5a9c",
    "size": 10
   },
   {
@@ -246,7 +246,7 @@
   },
   {
    "path": "scripts/web/app.html",
-   "sha256": "0869678ae6f9e2cd47cae5eb4c8d79f3cad3f524b755a03786ed32dce29860f0",
+   "sha256": "6e1dfb4a6b691a4c326e8c97effd77b2d40c4d881e365e39f0cfc1d095669c9a",
    "size": 158153
   }
  ]
