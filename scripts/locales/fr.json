@@ -1361,5 +1361,9 @@
   "Knowledge base newer than the inventory": "Base de connaissances plus récente que l'inventaire",
   "The inventory was made with an older knowledge base: create it again to apply the new advice.": "L'inventaire a été fait avec une base de connaissances plus ancienne : refaites-le pour appliquer les nouveaux conseils.",
   "Create the inventory now": "Créer l'inventaire maintenant",
-  "{0}: graphics driver, kept on purpose as a fallback": "{0}: pilote graphique, conserve volontairement comme secours"
+  "{0}: graphics driver, kept on purpose as a fallback": "{0}: pilote graphique, conserve volontairement comme secours",
+  "Report a broken link": "Signaler un lien qui ne fonctionne pas",
+  "New drivers": "Nouveaux pilotes",
+  "Added recently but not used by any device: {0}. Check in Device Manager that the device uses the right driver (it may have fallen back to a basic one).": "Ajoutes recemment mais utilises par aucun peripherique : {0}. Verifiez dans le Gestionnaire de peripheriques que le bon pilote est utilise (retour possible a un pilote de base).",
+  "The screen, network, Bluetooth and audio drivers added recently are in use.": "Les pilotes ecran, reseau, Bluetooth et audio ajoutes recemment sont utilises."
 }

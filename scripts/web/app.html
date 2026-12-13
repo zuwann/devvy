@@ -166,7 +166,7 @@ svg .s0{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-linejoin:round}svg .
 <body>
 <div id="topbar">
 <header>
-  <h1>Devvy <small class="mut">0.10.156</small></h1>
+  <h1>Devvy <small class="mut">0.10.157</small></h1>
   <span class="tag y" id="defbadge" style="display:none"></span><span class="mut" id="pcinfo"></span>
   <button class="b gear" id="bell" data-pop="bell" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="belln" class="belln" style="display:none"></span></button>
   <button class="b gear" id="dark" type="button" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -859,6 +859,8 @@ function vSupport(){
     h+='<div class="card"><h3>'+esc(t('Official support software and pages'))+'</h3>';
     if(l.length){ h+='<ul class="lnk">'; l.forEach(function(y){ h+='<li><a href="'+esc(y.url)+'" target="_blank" rel="noopener noreferrer">'+esc(y.name)+'</a></li>'; }); h+='</ul>'; }
     else { h+='<p class="mut">'+esc(t('No official page is listed for this PC. You can add rows to support-links.csv.'))+'</p>'; }
+    S.supx={maker:x.maker||'',model:x.model||'',links:(l||[]).map(function(y){ return y.url; })};
+    h+='<div class="row"><button class="b sec" data-brokenlink="1">'+esc(t('Report a broken link'))+'</button></div>';
     h+='</div>'; $('#main').innerHTML=h; });
 }
 function problemCard(){
@@ -1203,6 +1205,8 @@ document.addEventListener('click',function(e){
       old=function(){ try{ var ta=document.createElement('textarea'); ta.value=cv; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var r=document.execCommand('copy'); document.body.removeChild(ta); if(r) okc(); else bad(); }catch(x){ bad(); } };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(cv).then(okc).catch(old); } else old(); return; }
   if(d.pzip){ api('/api/openfolder',{file:d.pzip}).catch(function(x){ notice(x.message,true); }); return; }
+  if(d.brokenlink){ var X=S.supx||{}, P1=S.prob||{}, ttl1=L('Broken support link: ','Link di supporto non funzionante: ')+(X.maker||''), body1=L('A support link does not work.\n\nMaker: ','Un link di supporto non funziona.\n\nProduttore: ')+(X.maker||'')+'\n'+L('Model: ','Modello: ')+(X.model||'')+'\n'+L('Links listed:\n','Link elencati:\n')+(X.links||[]).join('\n')+'\n\n'+L('Which one is broken, and what you see:','Quale non funziona e cosa vedi:')+' ';
+    if(P1.ready){ if(netBlocked()){ return; } window.open(P1.issuesUrl+'?title='+encodeURIComponent(ttl1)+'&body='+encodeURIComponent(body1),'_blank','noopener'); } else { try{ navigator.clipboard.writeText(body1).catch(function(){}); }catch(e){} notice(t('The GitHub page of the project is not set yet: the issue text was copied, paste it in a new issue.')); } return; }
   if(d.boardissue){ var B=S.board||{}, P0=S.prob||{}, ttl0=L('Support link: ','Link di supporto: ')+(B.maker||''), body0=L('Please add the support/download page of this motherboard maker.\n\nBoard manufacturer: ','Aggiungete la pagina di supporto/download di questo produttore di schede madri.\n\nProduttore scheda: ')+(B.maker||'')+'\n'+L('Board model: ','Modello scheda: ')+(B.model||'')+'\n'+L('Page (URL):','Pagina (URL):')+' ';
     if(P0.ready){ if(netBlocked()){ return; } window.open(P0.issuesUrl+'?title='+encodeURIComponent(ttl0)+'&body='+encodeURIComponent(body0),'_blank','noopener'); } else { try{ navigator.clipboard.writeText(body0).catch(function(){}); }catch(e){} notice(t('The GitHub page of the project is not set yet: the issue text was copied, paste it in a new issue.')); } return; }
   if(d.pissue){ var ok0=openIssue((S.prob||{}).zip,'bug'); if(!ok0) notice(t('The GitHub page of the project is not set yet: the issue text was copied, paste it in a new issue.')); return; }

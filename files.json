@@ -1,5 +1,5 @@
 {
- "version": "0.10.156",
+ "version": "0.10.157",
  "deferred": [
   "devvy.bat"
  ],
@@ -21,7 +21,7 @@
   },
   {
    "path": "README.md",
-   "sha256": "d45bf516ffd9893a9186c55b78d13f5b9d9828d5fbdf907204fbb1cd3c5c0282",
+   "sha256": "378b6eaf6c6ced14bc7da049e4048232eb2fe3c0f63e6bd9ae416c558190cede",
    "size": 14100
   },
   {
@@ -156,8 +156,8 @@
   },
   {
    "path": "scripts/30-post-reboot-check.ps1",
-   "sha256": "9b954e13a370b46a56046267b71831ad10a0b76c1d2c77b713519a5ebe5dab55",
-   "size": 5100
+   "sha256": "cde4126ae594ece9de4e94f87bbe25e86fb573225625624b947a551b22c7892d",
+   "size": 6575
   },
   {
    "path": "scripts/31-wu-hide.ps1",
@@ -181,33 +181,33 @@
   },
   {
    "path": "scripts/kb-version.txt",
-   "sha256": "e1133ba52e75c6c1ed9d85604a84f2a3d0c23c325f979cfebf5f1b0ffd3e9f8e",
+   "sha256": "898df46db78b5eda9d0ac31737a008a61a269218e8f1bb6bc7062d7c4aade7ab",
    "size": 10
   },
   {
    "path": "scripts/knowledge.csv",
-   "sha256": "19dcdbafe6e88c59ca030767fe433cb94f13e5023436f2b1f3f4a1c5412c7837",
-   "size": 52288
+   "sha256": "ca9dada5110f9e2ebcb5ee937f85f0c0d139a8c1019fe2e72eb55be48eec45d5",
+   "size": 52319
   },
   {
    "path": "scripts/locales/de.json",
-   "sha256": "48d9ac193007f551f3c2cbabdb4e6da19238dc11fe71220953ffffa9f9ac5c9a",
-   "size": 157655
+   "sha256": "fc7026c28dd2335e38ac438eb16f11598a7609199c9041fc9083272b6d85cfb9",
+   "size": 158265
   },
   {
    "path": "scripts/locales/es.json",
-   "sha256": "eac24cfae4a9c3a9d9065e138537dfe2fd18e776ea6154bee0e18437ca2449cc",
-   "size": 156404
+   "sha256": "db2a94d2ff1d2fd04471d223f48c99b0f4a19f367153ff34e856924191dde901",
+   "size": 157027
   },
   {
    "path": "scripts/locales/fr.json",
-   "sha256": "bce8d092bfa1cc80880b69f635e93389613f8988ebcddb2e2339aef38e0a81c3",
-   "size": 159957
+   "sha256": "8cb7022adf211be95c6df3c936eda42b20ed7739e164812a901fe75469945741",
+   "size": 160563
   },
   {
    "path": "scripts/locales/it.json",
-   "sha256": "952b7c695c9286ab111c088a08f007c8412cbe4df4f7834beb5939d014e496c5",
-   "size": 151201
+   "sha256": "86474c049bee697a695730decb1d2c9f8060c5198b458904cf6287533b8d5d26",
+   "size": 151793
   },
   {
    "path": "scripts/locales/knowledge.de.csv",
@@ -246,8 +246,8 @@
   },
   {
    "path": "scripts/web/app.html",
-   "sha256": "b646f2d5f7d9e051b681ef650cc7a0b9d16949d83fe5af4568e5c9cccd6728ce",
-   "size": 157105
+   "sha256": "0869678ae6f9e2cd47cae5eb4c8d79f3cad3f524b755a03786ed32dce29860f0",
+   "size": 158153
   }
  ]
 }

@@ -16,10 +16,10 @@ function Add-Check([string]$Name, [string]$Status, [string]$Detail) {
 }
 
 Write-Host (T 'Checking the PC after the restart...') -ForegroundColor Green
-Write-Prog 0 4
+Write-Prog 0 5
 
 # 1) network: an adapter that is up with an address, and name resolution
-Write-Prog 1 4
+Write-Prog 1 5
 try {
     $up = @([System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() | Where-Object {
         $_.OperationalStatus -eq 'Up' -and $_.NetworkInterfaceType -ne 'Loopback' -and $_.NetworkInterfaceType -ne 'Tunnel' -and $_.GetIPProperties().UnicastAddresses.Count -gt 0 })
@@ -33,7 +33,7 @@ try {
 } catch { Add-Check (T 'Network') 'WARN' (T 'I could not read the network state.') }
 
 # 2) screen: real graphics driver and a sensible resolution
-Write-Prog 2 4
+Write-Prog 2 5
 try {
     $vc = @(Get-CimInstance Win32_VideoController -ErrorAction Stop | Where-Object { $_.Name -notmatch 'Remote|Mirror|Parsec|Meta|Virtual' })
     if ($vc.Count -eq 0) { Add-Check (T 'Screen') 'WARN' (T 'No graphics adapter found.') }
@@ -47,7 +47,7 @@ try {
 } catch { Add-Check (T 'Screen') 'WARN' (T 'I could not read the graphics state.') }
 
 # 3) devices with an error right now
-Write-Prog 3 4
+Write-Prog 3 5
 try {
     $pd = @(Get-PnpDevice -PresentOnly -ErrorAction Stop | Where-Object { $_.Status -eq 'Error' -or ("$($_.Problem)" -and "$($_.Problem)" -ne 'CM_PROB_NONE' -and "$($_.Problem)" -ne 'CM_PROB_DISABLED') })
     if ($pd.Count -eq 0) { Add-Check (T 'Devices') 'OK' (T 'No device reports an error.') }
@@ -70,7 +70,26 @@ try {
         }
     }
 } catch { }
-Write-Prog 4 4
+# 5) packages added in the last 7 days (any source) for screen/network/Bluetooth/audio that no device uses:
+#    typical of a driver that was installed but Windows did not bind (the device can be on the basic driver)
+try {
+    $limit = (Get-Date).AddDays(-7)
+    $recent = @(Get-ChildItem -LiteralPath (Join-Path $env:windir 'INF') -Filter 'oem*.inf' -File -ErrorAction Stop | Where-Object { $_.LastWriteTime -gt $limit })
+    if ($recent.Count -gt 0) {
+        $usage = Get-DriverUsage
+        $unused = @()
+        foreach ($f in $recent) {
+            $bytes = [IO.File]::ReadAllBytes($f.FullName)
+            $txt = if ($bytes.Length -gt 1 -and $bytes[0] -eq 255 -and $bytes[1] -eq 254) { [Text.Encoding]::Unicode.GetString($bytes) } else { [Text.Encoding]::Default.GetString($bytes) }
+            $cls = ''
+            if ($txt -match '(?im)^\s*Class\s*=\s*"?([A-Za-z0-9_]+)') { $cls = $Matches[1] }
+            if ($cls -match '^(Display|Net|Bluetooth|MEDIA)$' -and [int]$usage.Present[$f.Name.ToLower()] -eq 0) { $unused += ('{0} ({1})' -f $f.Name, $cls) }
+        }
+        if ($unused.Count -gt 0) { Add-Check (T 'New drivers') 'WARN' (T 'Added recently but not used by any device: {0}. Check in Device Manager that the device uses the right driver (it may have fallen back to a basic one).' ($unused -join ', ')) }
+        else { Add-Check (T 'New drivers') 'OK' (T 'The screen, network, Bluetooth and audio drivers added recently are in use.') }
+    }
+} catch { }
+Write-Prog 5 5
 
 Write-Host ''
 if ($bad -eq 0) { Write-Host (T 'Everything looks fine after the restart.') -ForegroundColor Green }
